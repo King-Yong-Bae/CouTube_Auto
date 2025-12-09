@@ -1,11 +1,5 @@
+import { CoupangPartnerInfo } from '@renderer/types/base.type'
 import React from 'react'
-
-export type CoupangPartnerInfo = {
-  collectMode: 'API' | 'WEB'
-  accessKey: string
-  secretKey: string
-  channelId: string
-}
 
 type Props = {
   coupangInfo: CoupangPartnerInfo

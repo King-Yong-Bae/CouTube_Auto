@@ -1,20 +1,15 @@
 import React, { useState, useEffect } from 'react'
-import CoupangPartnerSettings, {
-  CoupangPartnerInfo
-} from '../components/settings/CoupangPartnerSettings'
-import YoutubeAccountSettings, {
-  YoutubeAccount
-} from '../components/settings/YoutubeAccountSettings'
+import YoutubeAccountSettings from '@renderer/components/settings/YoutubeAccountSettings'
+import { CoupangPartnerInfo, TabType, YoutubeAccount } from '@renderer/types/base.type'
+import CoupangPartnerSettings from '@renderer/components/settings/CoupangPartnerSettings'
 
-type TabType = 'coupang' | 'youtube'
 
-// INI 파일에 저장되는 YouTube 계정 형식
 type YoutubeUserIni = {
   id: string
   pw: string
   channelId?: string
 }
-
+ 
 const Settings = (): React.JSX.Element => {
   const [activeTab, setActiveTab] = useState<TabType>('coupang')
 
@@ -32,6 +27,11 @@ const Settings = (): React.JSX.Element => {
     { id: '', password: '', channelId: '' },
     { id: '', password: '', channelId: '' }
   ])
+
+  const tabs = [
+    { id: 'coupang' as TabType, label: '쿠팡파트너스 정보' },
+    { id: 'youtube' as TabType, label: '계정설정' }
+  ]
 
   // 앱 시작 시 config.ini에서 설정 불러오기
   useEffect(() => {
@@ -92,11 +92,9 @@ const Settings = (): React.JSX.Element => {
   const handleSave = async (): Promise<void> => {
     try {
       if (activeTab === 'coupang') {
-        // 쿠팡 파트너스 정보 저장
-        await window.api.saveConfig('COUPANG', 'collectMode', coupangInfo.collectMode)
-        await window.api.saveConfig('COUPANG', 'accessKey', coupangInfo.accessKey)
-        await window.api.saveConfig('COUPANG', 'secretKey', coupangInfo.secretKey)
-        await window.api.saveConfig('COUPANG', 'channelId', coupangInfo.channelId)
+        // 쿠팡 파트너스 정보 저장 (객체 전체를 한 번에 저장)
+        await window.api.saveConfig(coupangInfo)
+        
         alert('쿠팡 파트너스 정보가 저장되었습니다.')
       } else {
         // 유튜브 계정 정보 저장 (빈 계정 제외)
@@ -117,11 +115,6 @@ const Settings = (): React.JSX.Element => {
       alert('저장 중 오류가 발생했습니다.')
     }
   }
-
-  const tabs = [
-    { id: 'coupang' as TabType, label: '쿠팡파트너스 정보' },
-    { id: 'youtube' as TabType, label: '계정설정' }
-  ]
 
   return (
     <div className="bg-white rounded-lg shadow">

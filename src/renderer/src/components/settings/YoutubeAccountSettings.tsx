@@ -1,10 +1,5 @@
+import { YoutubeAccount } from '@renderer/types/base.type'
 import React from 'react'
-
-export type YoutubeAccount = {
-  id: string
-  password: string
-  channelId: string
-}
 
 type Props = {
   accounts: YoutubeAccount[]
